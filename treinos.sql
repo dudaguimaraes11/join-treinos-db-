@@ -36,20 +36,21 @@ VALUES
 
 CREATE TABLE TREINOS (
     id_treino SERIAL PRIMARY KEY,
+    nome_treino VARCHAR(50),
     nome_aluno VARCHAR(100) NOT NULL,
     exercicio_id INT NOT NULL,
     data_treino DATE NOT NULL,
-    carga_kg DECIMAL(5,2),
+    carga_kg INT NOT NULL,
 
     CONSTRAINT fk_treino_exercicio
     FOREIGN KEY (exercicio_id) REFERENCES EXERCICIOS(id_exercicio)
 );
 
-INSERT INTO TREINOS (nome_aluno, exercicio_id, data_treino, carga_kg)
+INSERT INTO TREINOS (nome_treino, nome_aluno, exercicio_id, data_treino, carga_kg)
 VALUES
-('Maria Eduarda', 1, '2025-10-24', 30.00), 
-('João Pedro', 2, '2025-10-24', 25.00), 
-('Fernanda Souza', 3, '2025-10-24', 80.00); 
+('Treino A', 'Maria Eduarda', 1, '2025-10-24', 30), 
+('Treino B', 'João Pedro', 2, '2025-10-24', 25), 
+('Treino C', 'Fernanda Souza', 3, '2025-10-24', 80); 
 
 SELECT
     T.nome_aluno, 
@@ -67,10 +68,10 @@ INNER JOIN GRUPOS_MUSCULARES AS G ON E.grupo_id = G.id_grupo;
 
 SELECT
     E.nome_exercicio AS "Exercício",
-    G.nome_grupo AS "Grupo Muscular" 
-FROM EXERCICIOS AS E 
-INNER JOIN GRUPOS_MUSCULARES AS Grupo
-    ON E.grupo_id = G.id_grupo; 
+    G.nome_grupo AS "Grupo Muscular"
+FROM EXERCICIOS AS E
+INNER JOIN GRUPOS_MUSCULARES AS G
+    ON E.grupo_id = G.id_grupo;
 
 
 -- Exercício 2: Filtrando por Grupo Muscular
@@ -87,13 +88,13 @@ WHERE G.nome_grupo = 'Costas';
 -- Exercício 3: Mostrando a Ficha de Treino (Básico)
 
 SELECT 
-    E.nome_exercicio AS "Aluno",
-    G.nome_grupo AS "Exercício", 
+    E.nome_exercicio AS "Exercício",
     E.series AS "Séries"
 FROM TREINOS AS T
 INNER JOIN EXERCICIOS AS E
     ON T.exercicio_id = E.id_exercicio
-WHERE T.nome_aluno = 'Maria Eduarda'; 
+WHERE T.nome_aluno = 'Maria Eduarda';
+
 
 -- Exercício 4: Verificando Todos os Exercícios
 
@@ -117,9 +118,9 @@ WHERE T.exercicio_id IS NULL;
 
 SELECT 
     E.nome_exercicio AS "Exercícios", 
-    G.nome_grupo As "Grupo Muscular", 
+    G.nome_grupo AS "Grupo Muscular", 
     E.series AS "Séries", 
-    E.repeticoes AS "Repeticões"
+    E.repeticoes AS "Repetições"
 FROM EXERCICIOS AS E 
-INNER JOIN GRUPOS_MUSCULARES AS Grupo   
-    ON E.grupo_id = G.id_grupo; 
+INNER JOIN GRUPOS_MUSCULARES AS G   
+    ON E.grupo_id = G.id_grupo;
